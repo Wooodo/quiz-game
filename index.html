@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Quiz Game</title>
+  </head>
+  <body>
+    <h1>Quiz Game</h1>
+    <p>This is my quiz-game project.</p>
+
+    <div id="question"></div>
+    <input type="text" id="answerInput" placeholder="Your answer">
+    <button onclick="submitAnswer()">Submit</button>
+    <p id="result"></p>
+
+    <script>
+      const quiz = [
+        { q: "What is 2 + 2?", a: "4" },
+        { q: "Capital of France?", a: "Paris" },
+        { q: "What color is the sky?", a: "blue" }
+      ];
+
+      let current = 0;
+
+      function showQuestion() {
+        if (current < quiz.length) {
+          document.getElementById('question').textContent = quiz[current].q;
+          document.getElementById('result').textContent = '';
+        } else {
+          document.getElementById('question').textContent = "Quiz complete!";
+          document.getElementById('answerInput').style.display = 'none';
+        }
+      }
+
+      function submitAnswer() {
+        const answer = document.getElementById('answerInput').value.trim();
+        if (answer.toLowerCase() === quiz[current].a.toLowerCase()) {
+          document.getElementById('result').textContent = "Correct!";
+        } else {
+          document.getElementById('result').textContent = "Wrong!";
+        }
+        current++;
+        document.getElementById('answerInput').value = '';
+        setTimeout(showQuestion, 1000);
+      }
+
+      showQuestion();
+    </script>
+  </body>
+</html>
+
